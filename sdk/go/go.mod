@@ -1,6 +1,6 @@
 module github.com/lf-edge/ekuiper/sdk/go
 
-go 1.27.4
+go 1.27.5
 
 require (
 	github.com/keepeye/logrus-filename v0.0.0-20190711075016-ce01a4391dd1
@@ -10,5 +10,5 @@ require (
 
 require (
 	github.com/Microsoft/go-winio v0.6.4 // indirect
-	golang.org/x/sys v0.50.0 // indirect
+	golang.org/x/sys v0.51.0 // indirect
 )

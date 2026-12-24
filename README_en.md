@@ -25,7 +25,7 @@
   and do not run in this fork. That file's header comment also states explicitly
   "this repository is a sync copy of lf-edge/ekuiper".
 - **The module path is still upstream's `github.com/lf-edge/ekuiper/v2`** (`go.mod:424` declares
-  `go 1.27.4`). Renaming it would touch thousands of imports for little gain and high risk,
+  `go 1.27.5`). Renaming it would touch thousands of imports for little gain and high risk,
   so it was deliberately left alone.
 
 #### Scale and Commit Composition (verify it yourself)
@@ -127,7 +127,7 @@ All of the following **fix upstream defects**; none add attack surface.
 - **cgo dependency removed**: replaced `pebbe/zmq4` with the pure-Go `go-zeromq/zmq4`,
   removing the libzmq requirement for cross-compilation (commit `a2ad93dd`).
 - Dependencies broadly upgraded to eliminate known CVEs; the Go toolchain tracks upstream
-  (currently `go 1.27.4`).
+  (currently `go 1.27.5`).
 - Added `.github/workflows/check.yml` (only `go build ./cmd/...`), `.github/dependabot.yml`
   and `SECURITY.md`.
 - Added `.dockerignore` to keep `.git`, `.github` and docs out of the Docker build context.
@@ -137,7 +137,7 @@ All of the following **fix upstream defects**; none add attack surface.
   > **About the chart version numbers (not a bug):** `deploy/chart/ekuiper/Chart.yaml:17,21` carries
   > `version: 1.4.0` / `appVersion: 2.3.0-beta.5`, which are **upstream eKuiper's Helm chart version**
   > numbers. They belong to a separate versioning scheme from this repository's git tags
-  > (currently `v1.0.20261124`) and have no relation to them. The chart is a leftover upstream asset;
+  > (currently `v1.0.20261224`) and have no relation to them. The chart is a leftover upstream asset;
   > this fork **does not publish it** (no workflow does so — see the CI note in section 2). Only the
   > templates and values are reused here for build-path alignment. Readers should not read the
   > mismatched numbers as a version inconsistency.
@@ -181,7 +181,7 @@ docker exec -it kuiper /bin/sh
 #### 2. Local Build
 
 ```bash
-# Environment requirement: go.mod / go.work declares go 1.27.4 (go.work:1)
+# Environment requirement: go.mod / go.work declares go 1.27.5 (go.work:1)
 go build -o bin/kuiperd ./cmd/kuiperd
 go build -o bin/kuiper ./cmd/kuiper
 
@@ -358,7 +358,7 @@ bin/kuiper plugin install ...           # Install a plugin
 
 - **Dependency upgrades**: `golang.org/x/text`, `x/net`, `x/crypto`, `klauspost/compress`,
   `go.opentelemetry.io/otel` and others moved to CVE-fixed versions (commit `d6603d7c` and later).
-- **Toolchain**: `go.mod:424` and `go.work:1` declare `go 1.27.4`.
+- **Toolchain**: `go.mod:424` and `go.work:1` declare `go 1.27.5`.
 - **govulncheck**: scanning `./cmd/...` and `./internal/io/...` reported
   `No vulnerabilities found.` (command below).
 - **Default localhost binding** and **default external-file-access denial**: both come from

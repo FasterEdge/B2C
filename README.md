@@ -21,7 +21,7 @@
 - 自有 CI 见 `.github/workflows/check.yml`，仅执行 `go build ./cmd/...`（上游 eKuiper workflow
   为同步保留内容，多数作业带仓库守卫，在本 fork 不运行）。该文件头部注释亦明确记载
   "本仓为 lf-edge/ekuiper 同步副本"。
-- **模块路径仍为上游的 `github.com/lf-edge/ekuiper/v2`**（`go.mod:424` 声明 `go 1.27.4`）。
+- **模块路径仍为上游的 `github.com/lf-edge/ekuiper/v2`**（`go.mod:424` 声明 `go 1.27.5`）。
   这是 fork 的常态：改模块路径需要同步改上千处 import，收益低而风险高，故未做。
 
 #### 代码量与提交构成（可自行复核）
@@ -116,7 +116,7 @@ git diff --numstat fce9a2e1..HEAD | awk '$3 ~ /\.go$/ {a+=$1; d+=$2} END {print 
 
 - **去掉 cgo 依赖**：用纯 Go 的 `go-zeromq/zmq4` 替换 `pebbe/zmq4`，消除交叉编译时对 libzmq 的依赖
   （提交 `a2ad93dd`）。
-- 依赖版本整体升级以消除已知 CVE；Go toolchain 随上游演进（当前 `go 1.27.4`）。
+- 依赖版本整体升级以消除已知 CVE；Go toolchain 随上游演进（当前 `go 1.27.5`）。
 - 新增 `.github/workflows/check.yml`（只跑 `go build ./cmd/...`）、`.github/dependabot.yml`、`SECURITY.md`。
 - 补齐 `.dockerignore`，把 `.git`、`.github`、文档排除出 Docker 构建上下文。
 - Dockerfile 允许 Go toolchain 切换；`deploy/chart/ekuiper/` 下的 chart 模板与 values 已按
@@ -124,7 +124,7 @@ git diff --numstat fce9a2e1..HEAD | awk '$3 ~ /\.go$/ {a+=$1; d+=$2} END {print 
 
   > **关于 chart 版本号的说明（不是 bug）**：`deploy/chart/ekuiper/Chart.yaml:17,21` 的
   > `version: 1.4.0` / `appVersion: 2.3.0-beta.5` 是**上游 eKuiper 的 Helm chart 版本号**，
-  > 与本仓库的 git tag（当前最新 `v1.0.20261124`）是两套独立的版本体系，并无对应关系。
+  > 与本仓库的 git tag（当前最新 `v1.0.20261224`）是两套独立的版本体系，并无对应关系。
   > 该 chart 属上游遗留资产，本 fork **不发布该 chart**（无对应 workflow，见第二节 CI 说明）；
   > 本仓只借用了其中的模板与 values 做构建路径对齐。读者不应把两者数字对不上视为版本错配。
 
@@ -163,7 +163,7 @@ docker exec -it kuiper /bin/sh
 #### 2. 本地构建
 
 ```bash
-# 环境要求：go.mod / go.work 声明 go 1.27.4（go.work:1）
+# 环境要求：go.mod / go.work 声明 go 1.27.5（go.work:1）
 go build -o bin/kuiperd ./cmd/kuiperd
 go build -o bin/kuiper ./cmd/kuiper
 
@@ -332,7 +332,7 @@ bin/kuiper plugin install ...           # 安装插件
 
 - **依赖升级**：`golang.org/x/text`、`x/net`、`x/crypto`、`klauspost/compress`、
   `go.opentelemetry.io/otel` 等升级至修复 CVE 的版本（提交 `d6603d7c` 及后续）。
-- **工具链**：`go.mod:424` 与 `go.work:1` 声明 `go 1.27.4`。
+- **工具链**：`go.mod:424` 与 `go.work:1` 声明 `go 1.27.5`。
 - **govulncheck**：对 `./cmd/...` 与 `./internal/io/...` 扫描结果为
   `No vulnerabilities found.`（复现命令见下）。
 - **默认绑定 localhost**、**默认禁止外部文件访问**：来自上游提交 `60e16db7`，非本分支成果。

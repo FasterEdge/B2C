@@ -55,7 +55,7 @@ B2C 是 [LF Edge eKuiper](https://github.com/lf-edge/ekuiper) 的同步副本（
 ### 构建与工程化
 
 - `a2ad93dd` 用纯 Go 的 `go-zeromq/zmq4` 替换 cgo 依赖 `pebbe/zmq4`，消除交叉编译对 libzmq 的依赖
-- `d6603d7c` 依赖整体升级消除 CVE；工具链随上游演进（当前 `go 1.27.4`）
+- `d6603d7c` 依赖整体升级消除 CVE；工具链随上游演进（当前 `go 1.27.5`）
 - `b6b0613d` 新增自有 CI `check.yml`（仅 `go build ./cmd/...`）
 - `613580e9` 新增 Dependabot 配置
 - `b16c69ca` 补 `.dockerignore`，收敛 Docker 构建上下文
